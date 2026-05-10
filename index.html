@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>スクショ台紙くん</title>
+    <link rel="icon" type="image/png" href="app-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-title-row">
+          <img class="app-icon" src="app-icon.png" alt="ノートパソコンを使うカメのアイコン" width="104" height="104">
+          <div class="hero-copy">
+            <p class="series-name">カメおやじAI工房の小さな道具</p>
+            <h1>スクショ台紙くん</h1>
+            <p class="sub-copy">スクショを、台紙にのせて見やすく。</p>
+            <p class="lead">
+              アプリ紹介や手順説明に使うスクリーンショットを、背景・余白・角丸・影つきで整えられる小さな道具です。画像はブラウザ内だけで処理されます。
+            </p>
+            <p class="support-copy">
+              画像のサイズを合わせるというより、スクショの“見せ方”を整えるためのアプリです。
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main class="app" aria-label="スクショ台紙くん">
+        <section class="notice" aria-label="安心表示">
+          画像はサーバーに送信されません。お使いのブラウザ内だけで処理します。
+        </section>
+
+        <section class="panel" aria-labelledby="input-title">
+          <div class="section-heading">
+            <p class="step-label">1. 画像を入れる</p>
+            <h2 id="input-title">スクショをいれる</h2>
+          </div>
+
+          <label class="drop-zone" id="dropZone" for="fileInput">
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp">
+              <span class="drop-main">タップして画像をえらぶ</span>
+            <span class="drop-sub">または、ここにドラッグ＆ドロップ</span>
+            <span class="drop-paste">スクショを撮って Ctrl+V / Cmd+V でも貼り付けられます</span>
+          </label>
+
+          <p class="message error" id="errorMessage" role="alert" aria-live="polite"></p>
+
+          <div class="original-preview" id="originalBlock" hidden>
+            <img id="originalPreview" alt="読み込んだ元画像のプレビュー">
+            <p id="imageInfo">元画像：- × - px</p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="template-title">
+          <div class="section-heading">
+            <p class="step-label">2. プリセットを選ぶ</p>
+            <h2 id="template-title">使う場所に合わせる</h2>
+          </div>
+
+          <fieldset class="choice-grid preset-grid">
+            <legend class="sr-only">プリセット</legend>
+
+            <label class="choice-card">
+              <input type="radio" name="preset" value="note" checked>
+              <span class="choice-card-body">
+                <span class="choice-title">Note記事用</span>
+                <span class="choice-text">記事の見出しや本文中に置きやすい、読みもの向けの台紙です。</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="preset" value="threads">
+              <span class="choice-card-body">
+                <span class="choice-title">SNS投稿用</span>
+                <span class="choice-text">投稿フィードで見やすい、正方形の余白つき台紙です。</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="preset" value="phone">
+              <span class="choice-card-body">
+                <span class="choice-title">手順説明用</span>
+                <span class="choice-text">操作の流れを見せやすい、縦長の説明用台紙です。</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="preset" value="app">
+              <span class="choice-card-body">
+                <span class="choice-title">アプリ紹介用</span>
+                <span class="choice-text">アプリ画面を紹介しやすい、横長のPC画面風台紙です。</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="preset" value="white">
+              <span class="choice-card-body">
+                <span class="choice-title">スマホ画面紹介用</span>
+                <span class="choice-text">スマホ画面をすっきり見せる、白背景の台紙です。</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="preset" value="cream">
+              <span class="choice-card-body">
+                <span class="choice-title">シンプル台紙</span>
+                <span class="choice-text">迷ったときに使いやすい、やさしいクリーム色の台紙です。</span>
+              </span>
+            </label>
+          </fieldset>
+        </section>
+
+        <section class="panel" aria-labelledby="size-title">
+          <div class="section-heading">
+            <p class="step-label">3. 台紙を選ぶ</p>
+            <h2 id="size-title">用途に合わせて選ぶ</h2>
+          </div>
+
+          <label class="field-label" for="sizePreset">使う場所に合わせる</label>
+          <select id="sizePreset">
+            <option value="note-cover" selected>Note記事用</option>
+            <option value="threads-square">SNS投稿用</option>
+            <option value="phone-guide">手順説明用</option>
+            <option value="app-landscape">アプリ紹介用</option>
+            <option value="simple-white">スマホ画面紹介用</option>
+            <option value="cream-landscape">シンプル台紙</option>
+            <option value="custom">自分で台紙を作る</option>
+          </select>
+
+          <div class="custom-size" id="customSize" hidden>
+            <label>
+              <span>幅</span>
+              <input id="customWidth" type="number" inputmode="numeric" min="1" max="5000" value="1280">
+            </label>
+            <label>
+              <span>高さ</span>
+              <input id="customHeight" type="number" inputmode="numeric" min="1" max="5000" value="670">
+            </label>
+          </div>
+          <p class="message error" id="sizeError" role="alert" aria-live="polite"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="color-title">
+          <div class="section-heading">
+            <p class="step-label">4. 背景を選ぶ</p>
+            <h2 id="color-title">背景色選択</h2>
+          </div>
+
+          <fieldset class="color-grid">
+            <legend class="sr-only">背景色</legend>
+
+            <label class="color-choice">
+              <input type="radio" name="bgColor" value="#f6edd7" checked>
+              <span class="color-body">
+                <span class="swatch" style="--swatch:#f6edd7"></span>
+                <span>クリーム</span>
+              </span>
+            </label>
+
+            <label class="color-choice">
+              <input type="radio" name="bgColor" value="#dfe3c1">
+              <span class="color-body">
+                <span class="swatch" style="--swatch:#dfe3c1"></span>
+                <span>オリーブ</span>
+              </span>
+            </label>
+
+            <label class="color-choice">
+              <input type="radio" name="bgColor" value="#ecebe5">
+              <span class="color-body">
+                <span class="swatch" style="--swatch:#ecebe5"></span>
+                <span>やわらかいグレー</span>
+              </span>
+            </label>
+
+            <label class="color-choice">
+              <input type="radio" name="bgColor" value="#ffffff">
+              <span class="color-body">
+                <span class="swatch" style="--swatch:#ffffff"></span>
+                <span>白</span>
+              </span>
+            </label>
+
+            <label class="color-choice">
+              <input type="radio" name="bgColor" value="#d8e3e7">
+              <span class="color-body">
+                <span class="swatch" style="--swatch:#d8e3e7"></span>
+                <span>くすみブルー</span>
+              </span>
+            </label>
+
+            <label class="color-choice">
+              <input type="radio" name="bgColor" value="#eadac7">
+              <span class="color-body">
+                <span class="swatch" style="--swatch:#eadac7"></span>
+                <span>淡いブラウン</span>
+              </span>
+            </label>
+
+            <label class="color-choice custom-color-choice">
+              <input type="radio" name="bgColor" value="custom">
+              <span class="color-body">
+                <input id="customColor" type="color" value="#f6edd7" aria-label="好きな背景色">
+                <span>好きな色</span>
+              </span>
+            </label>
+          </fieldset>
+        </section>
+
+        <section class="panel" aria-labelledby="adjust-title">
+          <div class="section-heading">
+            <p class="step-label">5. 少しだけ整える</p>
+            <h2 id="adjust-title">調整エリア</h2>
+          </div>
+
+          <div class="control-list">
+            <label class="range-control" for="paddingRange">
+              <span class="range-top">
+                <span>余白</span>
+                <output id="paddingValue" for="paddingRange">80px</output>
+              </span>
+              <input id="paddingRange" type="range" min="20" max="180" value="80">
+            </label>
+
+            <label class="range-control" for="radiusRange">
+              <span class="range-top">
+                <span>角丸</span>
+                <output id="radiusValue" for="radiusRange">24px</output>
+              </span>
+              <input id="radiusRange" type="range" min="0" max="60" value="24">
+            </label>
+
+            <fieldset class="shadow-control">
+              <legend>影</legend>
+              <label class="range-control" for="shadowRange">
+                <span class="range-top">
+                  <span>影の強さ</span>
+                  <output id="shadowValue" for="shadowRange">24</output>
+                </span>
+                <input id="shadowRange" type="range" min="0" max="50" value="24">
+              </label>
+            </fieldset>
+
+            <label class="range-control" for="imageScaleRange">
+              <span class="range-top">
+                <span>スクショの大きさ</span>
+                <output id="imageScaleValue" for="imageScaleRange">82%</output>
+              </span>
+              <input id="imageScaleRange" type="range" min="50" max="100" step="1" value="82">
+              <span class="hint-text">100%に近いほど大きく、50%に近いほど余白が増えます。</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel preview-panel" aria-labelledby="preview-title">
+          <div class="section-heading">
+            <p class="step-label">6. 確認する</p>
+            <h2 id="preview-title">プレビュー</h2>
+          </div>
+
+          <div class="preview-frame">
+            <canvas id="previewCanvas" aria-label="変換後プレビュー"></canvas>
+          </div>
+        </section>
+
+        <section class="actions" aria-label="保存とシェア">
+          <button id="saveButton" type="button" disabled>PNGで保存する</button>
+          <button id="resetButton" type="button" class="secondary">リセット</button>
+          <p class="message status" id="statusMessage" aria-live="polite"></p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
